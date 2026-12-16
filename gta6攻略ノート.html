@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA VI 攻略・取り逃し防止ノート</title>
+<style>
+:root{--bg:#0b1018;--panel:#151e2b;--panel2:#1c2939;--text:#eef4fb;--muted:#a8b6c8;--accent:#62e0bd;--line:#2b3a4d;--warn:#ffd166;--red:#ff7b85}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#20314a 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+header{padding:30px 18px 24px;background:linear-gradient(120deg,#172c3d,#172033 65%,#30233b);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}h1{margin:0;font-size:clamp(25px,5vw,38px);letter-spacing:.03em}header p{color:var(--muted);margin:8px 0 0}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0;position:sticky;top:0;background:#0b1018ee;backdrop-filter:blur(12px);z-index:5}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--accent);color:#082019;border-color:var(--accent);font-weight:700}
+main{padding:8px 0 40px}.section{display:none}.section.active{display:block}
+h2{font-size:22px;margin:18px 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:linear-gradient(160deg,var(--panel),#111a26);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.stat{font-size:30px;font-weight:800;color:var(--accent)}.statlabel{color:var(--muted);font-size:13px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.progress{height:9px;background:#29384a;border-radius:99px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:var(--accent);width:0}
+input,select,textarea{background:#0c1420;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;max-width:100%}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.item{display:flex;gap:10px;align-items:flex-start}.item input{margin-top:4px}.item strong{display:block}.tag{font-size:12px;color:#071b17;background:var(--accent);border-radius:99px;padding:3px 8px;display:inline-block;margin:4px 4px 4px 0}.tag.warn{background:var(--warn)}.tag.uncertain{background:#b9a4ff;color:#1b1238}
+small{color:var(--muted)}.note{border-left:3px solid var(--warn);padding:10px 12px;background:#2b281d;border-radius:8px;color:#f5e7bf;margin:12px 0}
+a{color:var(--accent)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button:focus,input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+.hidden{display:none!important}.empty{padding:22px;text-align:center;color:var(--muted)}
+@media(max-width:600px){header{padding-top:22px}.wrap{padding:0 12px}.card{padding:14px}nav button{padding:9px 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>GTA VI 攻略ノート</h1>
+  <p>ミッション進行・限定車両・取り逃し防止をまとめて管理</p>
+</div></header>
+<div class="wrap">
+<nav>
+  <button class="active" data-tab="home">ホーム</button>
+  <button data-tab="cars">限定・注目車両</button>
+  <button data-tab="check">章ごとの確認</button>
+  <button data-tab="notes">自分のメモ</button>
+  <button data-tab="sources">情報の出典</button>
+</nav>
+<main>
+<section id="home" class="section active">
+  <h2>攻略状況</h2>
+  <div class="grid">
+    <div class="card"><div class="stat" id="carCount">0 / 2</div><div class="statlabel">車両チェック済み</div><div class="progress"><span id="carBar"></span></div></div>
+    <div class="card"><div class="stat" id="taskCount">0 / 5</div><div class="statlabel">章ごとの確認済み</div><div class="progress"><span id="taskBar"></span></div></div>
+    <div class="card"><div class="stat" id="noteCount">0</div><div class="statlabel">保存したメモ</div></div>
+  </div>
+  <div class="card">
+    <h2>このサイトの使い方</h2>
+    <p>車両ページで入手状況をチェックし、章ごとの確認ページで次へ進む前の見直しを行います。メモはこのブラウザ内に自動保存されます。</p>
+    <div class="note">注意：攻略情報はプレイヤー向け攻略サイトの報告をもとにした非公式情報です。アップデートや版によって異なる可能性があるため、確定情報として扱わず、出典と確認状況を見てください。</div>
+  </div>
+  <div class="card"><h2>まず確認すること</h2><p>章の区切りとなるミッションに進む前に、車両・サブイベント・収集物を見直し、必要ならゲーム内で別スロットに手動セーブを残してください。</p></div>
+</section>
+
+<section id="cars" class="section">
+  <div class="row"><h2>限定・注目車両</h2><input id="carSearch" placeholder="車名・章で検索"></div>
+  <p class="muted">「入手済み」は自分のプレイ状況の記録です。車両の入手条件は出典付きの報告として掲載しています。</p>
+  <div id="carList"></div>
+</section>
+
+<section id="check" class="section">
+  <h2>章ごとの取り逃し確認</h2>
+  <p class="muted">章を進める前に、該当する項目を確認してください。チェック状態は保存されます。</p>
+  <div id="taskList"></div>
+</section>
+
+<section id="notes" class="section">
+  <h2>自分の攻略メモ</h2>
+  <div class="card">
+    <label for="noteTitle">タイトル</label><br><input id="noteTitle" style="width:100%;margin:6px 0 12px" placeholder="例：気になる車の場所">
+    <label for="noteBody">メモ</label><br><textarea id="noteBody" rows="4" style="width:100%;margin:6px 0 12px" placeholder="自分で確認した場所・条件など"></textarea>
+    <button class="btn primary" id="saveNote">メモを保存</button>
+  </div>
+  <div id="noteList"></div>
+</section>
+
+<section id="sources" class="section">
+  <h2>情報の出典・注意</h2>
+  <div class="card">
+    <h3>車両情報</h3>
+    <p><strong>ShirleyのMaibatsu Penumbra</strong><br>第1章の依頼に関連する車として攻略サイトが掲載。依頼の期限については攻略情報ベースです。</p>
+    <p><a href="https://gta6-japan.com/en/guides/chapter-missables-one-page-checklist/" target="_blank" rel="noopener">GTA6 Japan：章別取り逃しチェックリスト</a></p>
+    <p><strong>VanessaのPfister Growler</strong><br>第3章のアパートに関連する車として複数の攻略情報で紹介されています。章の進行前に自分のゲーム内状況も確認してください。</p>
+    <p><a href="https://6guides.com/guides/gta-6-hidden-secret-cars/" target="_blank" rel="noopener">6guides：隠し車両ガイド</a> ・ <a href="https://gta6-japan.com/en/guides/chapter-missables-one-page-checklist/" target="_blank" rel="noopener">章別チェックリスト</a></p>
+  </div>
+  <div class="card">
+    <h3>取り逃し全般</h3>
+    <p>章ごとの進行前チェックは、このページ内の「章ごとの確認」で自分のプレイ状況に合わせて管理できます。</p>
+  </div>
+  <div class="note">このサイトはファン制作の個人用管理ツールで、Rockstar Games公式ではありません。攻略サイト間で説明が異なる場合があります。未確認の情報は「報告あり」として扱い、確定扱いしないでください。</div>
+</section>
+</main>
+<footer>GTA VI 攻略ノート / 入力データはこのブラウザのローカルストレージに保存されます。ブラウザのデータ削除や別端末では引き継がれません。</footer>
+</div>
+<script>
+const cars=[
+{id:"shirley",name:"Maibatsu Penumbra（Shirleyの車）",chapter:"第1章",status:"章限定の可能性あり",detail:"Shirleyの依頼2つを進めると借りられる車として攻略サイトが紹介。第1章の終盤ミッション前に確認。",source:"GTA6 Japanの章別チェックリスト",url:"https://gta6-japan.com/en/guides/chapter-missables-one-page-checklist/",confidence:"攻略サイト報告"},
+{id:"growler",name:"Pfister Growler（Vanessaの車）",chapter:"第3章",status:"取り逃し注意",detail:"BaysideのアパートにあるノートPC関連の情報から、La Perleのガレージにある車を入手する手順が攻略サイトで報告されています。第3章の終盤前に確認。",source:"6guides / GTA6 Japan",url:"https://6guides.com/guides/gta-6-hidden-secret-cars/",confidence:"複数攻略サイトの報告"}
+];
+const tasks=[
+{id:"c1",title:"第1章：次の章へ進む前",desc:"Shirley関連の依頼とPenumbraの確認。終盤ミッションに進む前に見直す。"},
+{id:"c2",title:"第2章：次の章へ進む前",desc:"拠点内の収集要素や、期限付きのサブイベントが残っていないか確認。"},
+{id:"c3",title:"第3章：次の章へ進む前",desc:"VanessaのGrowlerなど、アパートに関連する車・アイテムを確認。"},
+{id:"c4",title:"第4章：次の章へ進む前",desc:"期限付きのサブイベントや車両報酬が残っていないか確認。"},
+{id:"c5",title:"第5章：最終局面の前",desc:"自分のセーブデータを確認し、回収したいものが残っていないか見直す。"}
+];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let owned=get("gta_owned",{}),checked=get("gta_tasks",{}),notes=get("gta_notes",[]);
+function renderCars(){
+ const q=(document.getElementById("carSearch").value||"").toLowerCase();
+ const list=cars.filter(c=>(c.name+c.chapter+c.detail).toLowerCase().includes(q));
+ document.getElementById("carList").innerHTML=list.map(c=>`<div class="card"><div class="row"><div><span class="tag warn">${c.chapter}</span><span class="tag uncertain">${c.confidence}</span><h3>${c.name}</h3></div><label><input type="checkbox" data-car="${c.id}" ${owned[c.id]?"checked":""}> 入手済み</label></div><p>${c.detail}</p><small>${c.status} / 出典：${c.source}</small><p><a href="${c.url}" target="_blank" rel="noopener">攻略情報を確認</a></p></div>`).join("")||'<div class="empty">該当する車両がありません。</div>';
+ document.querySelectorAll("[data-car]").forEach(el=>el.addEventListener("change",e=>{owned[e.target.dataset.car]=e.target.checked;set("gta_owned",owned);updateStats()}));
+}
+function renderTasks(){
+ document.getElementById("taskList").innerHTML=tasks.map(t=>`<div class="card item"><input type="checkbox" data-task="${t.id}" ${checked[t.id]?"checked":""}><div><strong>${t.title}</strong><span class="muted">${t.desc}</span></div></div>`).join("");
+ document.querySelectorAll("[data-task]").forEach(el=>el.addEventListener("change",e=>{checked[e.target.dataset.task]=e.target.checked;set("gta_tasks",checked);updateStats()}));
+}
+function renderNotes(){
+ document.getElementById("noteList").innerHTML=notes.map((n,i)=>`<div class="card"><div class="row"><h3>${escapeHtml(n.title)}</h3><button class="btn" data-delete="${i}">削除</button></div><p>${escapeHtml(n.body).replace(/\n/g,"<br>")}</p><small>${n.date}</small></div>`).join("")||'<div class="empty">まだメモはありません。</div>';
+ document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{notes.splice(Number(b.dataset.delete),1);set("gta_notes",notes);renderNotes();updateStats()}));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateStats(){
+ const a=Object.values(owned).filter(Boolean).length,b=Object.values(checked).filter(Boolean).length;
+ document.getElementById("carCount").textContent=`${a} / ${cars.length}`;document.getElementById("carBar").style.width=(a/cars.length*100)+"%";
+ document.getElementById("taskCount").textContent=`${b} / ${tasks.length}`;document.getElementById("taskBar").style.width=(b/tasks.length*100)+"%";
+ document.getElementById("noteCount").textContent=notes.length;
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab))}));
+document.getElementById("carSearch").addEventListener("input",renderCars);
+document.getElementById("saveNote").addEventListener("click",()=>{const title=document.getElementById("noteTitle").value.trim(),body=document.getElementById("noteBody").value.trim();if(!title||!body){alert("タイトルとメモを入力してください。");return}notes.unshift({title,body,date:new Date().toLocaleString("ja-JP")});set("gta_notes",notes);document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";renderNotes();updateStats()});
+renderCars();renderTasks();renderNotes();updateStats();
+</script>
+</body></html>
