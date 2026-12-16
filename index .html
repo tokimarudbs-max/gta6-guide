@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA6 攻略ノート</title>
+<style>
+:root{--bg:#10131b;--panel:#1b2130;--panel2:#242d40;--text:#f3f5fa;--muted:#aeb8ca;--accent:#70d6c4;--line:#354158}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+header{padding:32px 18px 24px;background:linear-gradient(135deg,#182b3a,#34254a);border-bottom:1px solid var(--line)}
+header .wrap,main{max-width:1050px;margin:auto}
+h1{margin:0;font-size:clamp(28px,5vw,42px)}
+header p{color:#d4deea;margin:8px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;max-width:1050px;margin:18px auto 0;padding:0 18px}
+nav button,.action{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit}
+nav button.active,nav button:hover,.action:hover{background:var(--accent);color:#10201e;border-color:var(--accent)}
+main{padding:20px 18px 60px}
+section{display:none}
+section.active{display:block}
+h2{margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0}
+.muted,small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.stat{font-size:26px;font-weight:700;color:var(--accent)}
+label{display:block;margin:8px 0}
+input[type=text],textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#111724;color:var(--text);font:inherit}
+textarea{min-height:120px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check input{margin-top:7px;transform:scale(1.2)}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.tag{display:inline-block;background:#263d49;color:var(--accent);padding:2px 8px;border-radius:20px;font-size:12px}
+a{color:var(--accent)}
+.progress{height:10px;background:#0d1119;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
+footer{text-align:center;color:var(--muted);padding:24px}
+button.danger{background:#512e3a}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>GTA6 攻略ノート</h1>
+<p>ミッション・収集・取り逃し防止をまとめる、自分用チェックサイト</p>
+</div></header>
+<nav>
+<button class="active" data-tab="home">ホーム</button>
+<button data-tab="missions">進行チェック</button>
+<button data-tab="vehicles">限定車両・要確認情報</button>
+<button data-tab="notes">自分のメモ</button>
+<button data-tab="sources">情報について</button>
+</nav>
+<main>
+<section id="home" class="active">
+<h2>攻略の進み具合</h2>
+<div class="grid">
+<div class="card"><div class="muted">チェック済み項目</div><div class="stat" id="doneCount">0</div></div>
+<div class="card"><div class="muted">全チェック項目</div><div class="stat" id="allCount">0</div></div>
+</div>
+<div class="card"><h3>全体の進捗</h3><div class="progress"><div id="progressBar"></div></div><p id="progressText" class="muted">0%</p></div>
+<div class="card"><h3>このサイトの使い方</h3>
+<ul><li>「進行チェック」で終わった項目にチェックを入れる。</li><li>「限定車両・要確認情報」で取り逃しが気になる情報を確認する。</li><li>「自分のメモ」に発見したことや攻略メモを書く。</li></ul>
+<p class="muted">チェックとメモは、このブラウザ内に保存されます。同じ端末・同じブラウザで開いてください。</p></div>
+</section>
+<section id="missions">
+<h2>進行チェックリスト</h2>
+<p class="muted">ゲームを進めながら、完了した項目にチェックを入れてください。内容はあとから編集・追加できます。</p>
+<div class="card">
+<h3>ストーリー進行</h3>
+<div id="missionList"></div>
+</div>
+<div class="card">
+<h3>探索・収集</h3>
+<div id="extraList"></div>
+</div>
+</section>
+<section id="vehicles">
+<h2>限定車両・取り逃し注意メモ</h2>
+<p>一度しか入手できない可能性がある車両や、特定の進行状況でしか見つからないという情報を記録する欄です。</p>
+<div class="card">
+<h3>攻略サイトで言及されている車両例</h3>
+<p><span class="tag">未検証情報</span> 以下は攻略情報サイト等で紹介されている例です。ゲームの正式仕様として確定した情報ではありません。実際のゲーム内で確認してから判断してください。</p>
+<div class="check"><input type="checkbox" data-key="vehicle-penumbra"><span><b>Maibatsu Penumbra</b><br><small>一部ガイドでは、チャプター1・Shirleyに関連する車両として紹介。出現条件や入手可否は要確認。</small></span></div>
+<div class="check"><input type="checkbox" data-key="vehicle-growler"><span><b>Pfister Growler</b><br><small>一部ガイドでは、チャプター3・Vanessaに関連する車両として紹介。出現条件や入手可否は要確認。</small></span></div>
+</div>
+<div class="card">
+<h3>自分で見つけた注意情報を追加</h3>
+<label>車両・アイテム名<input id="itemName" type="text" placeholder="例：車両名・アイテム名"></label>
+<label>発見場所・条件<textarea id="itemDetail" placeholder="どこで見つけたか、いつ入手できたかなど"></textarea></label>
+<button class="action" id="addItem">メモを追加</button>
+<div id="customItems"></div>
+</div>
+</section>
+<section id="notes">
+<h2>自分の攻略メモ</h2>
+<div class="card">
+<label>メモ<textarea id="notesText" placeholder="攻略のヒント、行きたい場所、未確認の情報などを自由に記録"></textarea></label>
+<p class="muted" id="saveStatus">入力内容は自動保存されます。</p>
+<button class="action danger" id="clearNotes">メモを消去</button>
+</div>
+</section>
+<section id="sources">
+<h2>情報について</h2>
+<div class="card">
+<p>このページは個人用の攻略チェックノートです。掲載している車両情報は第三者の攻略情報をもとにした未検証のメモであり、公式情報ではありません。</p>
+<ul>
+<li><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">Rockstar Games 公式 GTA VI ページ</a></li>
+<li><a href="https://www.gta6-japan.com/" target="_blank" rel="noopener">GTA6 Japan</a></li>
+<li><a href="https://www.6guides.com/" target="_blank" rel="noopener">6guides</a></li>
+<li><a href="https://www.gtadojo.com/" target="_blank" rel="noopener">GTA Dojo</a></li>
+</ul>
+<p class="muted">攻略情報は更新・訂正されることがあります。重要な情報は複数の情報源で確認してください。</p>
+</div>
+</section>
+</main>
+<footer>GTA6 攻略ノート｜自分用チェックサイト</footer>
+<script>
+const missionGroups={
+missionList:["ストーリー序盤のミッションを確認","ストーリー中盤のミッションを確認","ストーリー終盤のミッションを確認","クリア後に追加要素を確認"],
+extraList:["マップの主要エリアを探索","サイドミッションを確認","収集アイテムを確認","ランダムイベントを確認","見逃したくない車両を確認","実績・トロフィーを確認"]
+};
+function renderChecks(){
+ for(const [id,items] of Object.entries(missionGroups)){
+  const root=document.getElementById(id);root.innerHTML="";
+  items.forEach((name,i)=>{const key=id+"-"+i;const row=document.createElement("label");row.className="check";
+   const input=document.createElement("input");input.type="checkbox";input.dataset.key=key;input.checked=localStorage.getItem("gta6-"+key)==="1";
+   const span=document.createElement("span");span.textContent=name;row.append(input,span);root.append(row);
+  });
+ }
+ document.querySelectorAll('input[type="checkbox"][data-key]').forEach(el=>{
+  el.addEventListener("change",()=>{localStorage.setItem("gta6-"+el.dataset.key,el.checked?"1":"0");el.parentElement.classList.toggle("done",el.checked);updateProgress();});
+  el.parentElement.classList.toggle("done",el.checked);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const all=[...document.querySelectorAll('input[type="checkbox"][data-key]')];
+ const done=all.filter(x=>x.checked).length;const pct=all.length?Math.round(done/all.length*100):0;
+ document.getElementById("doneCount").textContent=done;document.getElementById("allCount").textContent=all.length;
+ document.getElementById("progressBar").style.width=pct+"%";document.getElementById("progressText").textContent=pct+"% 完了";
+}
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===btn));
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===btn.dataset.tab));
+}));
+function renderCustomItems(){
+ const root=document.getElementById("customItems");root.innerHTML="";
+ const items=JSON.parse(localStorage.getItem("gta6-custom-items")||"[]");
+ items.forEach((item,i)=>{const card=document.createElement("div");card.className="card";
+  const h=document.createElement("h3");h.textContent=item.name;const p=document.createElement("p");p.textContent=item.detail;
+  const del=document.createElement("button");del.className="action danger";del.textContent="削除";del.onclick=()=>{items.splice(i,1);localStorage.setItem("gta6-custom-items",JSON.stringify(items));renderCustomItems();};
+  card.append(h,p,del);root.append(card);
+ });
+}
+document.getElementById("addItem").onclick=()=>{
+ const name=document.getElementById("itemName").value.trim();const detail=document.getElementById("itemDetail").value.trim();
+ if(!name){alert("名前を入力してください。");return;}
+ const items=JSON.parse(localStorage.getItem("gta6-custom-items")||"[]");items.push({name,detail});
+ localStorage.setItem("gta6-custom-items",JSON.stringify(items));document.getElementById("itemName").value="";document.getElementById("itemDetail").value="";renderCustomItems();
+};
+const notes=document.getElementById("notesText");notes.value=localStorage.getItem("gta6-notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem("gta6-notes",notes.value);document.getElementById("saveStatus").textContent="保存しました。";});
+document.getElementById("clearNotes").onclick=()=>{if(confirm("メモをすべて消しますか？")){notes.value="";localStorage.removeItem("gta6-notes");document.getElementById("saveStatus").textContent="メモを消去しました。";}};
+renderChecks();renderCustomItems();
+</script>
+</body>
+</html>
